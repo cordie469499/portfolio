@@ -1,0 +1,130 @@
+/* ==========================
+   Reset: 全ての要素の余白・パディングをリセット
+========================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ==========================
+   Body: 全体のフォント・背景・文字色
+========================== */
+body {
+  font-family: Helvetica, Arial, sans-serif;
+  background-color: #1d23d4; 
+  color: #ffffff;
+  line-height: 1.8;
+}
+
+/* ==========================
+   Hero Section
+========================== */
+.hero {
+  min-height: 10vh;            
+  display: flex;               
+  justify-content: center;      
+  align-items: center;
+  text-align: center;
+  margin-top: 5%;              
+  position: relative;           
+}
+
+.hero-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.hero-content h1 {
+  font-size: 5rem;       
+  font-weight: 300;
+  margin-bottom: 20px;    
+  letter-spacing: 4px;    
+}
+
+.hero-content p {
+  font-size: 1.2rem;
+  font-weight: 200;
+  color: #fff;
+}
+
+/* ==========================
+   Concept Section
+========================== */
+.text-block {
+  padding: 40px 10% 120px;
+  text-align: center;
+}
+
+.text-block h2 {
+  font-size: 2rem;
+  font-weight: 300;
+  margin-bottom: 20px;
+}
+
+.text-block p {
+  font-size: 1rem;
+  font-weight: 200;
+  color: #bbb;
+}
+
+/* ==========================
+   Collection Section
+========================== */
+.collection {
+  display: flex;
+  flex-direction: column;
+  gap: 140px;        /* 各ブロック間の縦の余白 */
+  margin: 120px 0;   /* セクション上下余白 */
+}
+
+/* 画像2枚を1行に配置 */
+.collection .half {
+  display: flex;
+  justify-content: flex-start; /* 左詰め */
+  gap: 10px;                   /* 左右の間隔 */
+  align-items: flex-start;      /* 上端を揃える */
+}
+
+/* 左の写真（正方形） */
+.collection .half img:first-child {
+  width: calc(50% - 5px);      /* 左右余白10pxを半分ずつ */
+  aspect-ratio: 1 / 1;         /* 正方形 */
+  object-fit: cover;
+  margin: 0;                    /* ずらしなし */
+}
+
+/* 右の写真（縦長） */
+.collection .half img:last-child {
+  width: calc(50% - 5px);      /* 左右余白10pxを半分ずつ */
+  aspect-ratio: 4 / 5;         /* 縦長 */
+  object-fit: cover;
+  margin: 0;                    /* ずらしなし */
+}
+
+/* ==========================
+   Footer Section
+========================== */
+footer {
+  text-align: center;
+  padding: 60px 10%;
+  font-size: 0.8rem;
+  color: #888;
+}
+
+/* ==========================
+   アニメーション
+========================== */
+.fade-in {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity 1.2s ease, transform 1.2s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
